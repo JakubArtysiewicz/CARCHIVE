@@ -27,6 +27,9 @@ class CarModel(models.Model):
         generation = self.generations.order_by('-year_from').first().year_to
         return generation if generation else None
 
+    def __str__(self):
+        return self.name
+
 
 class Generation(models.Model):
     car_model = models.ForeignKey(CarModel,on_delete=models.CASCADE,related_name='generations')
@@ -39,18 +42,25 @@ class Generation(models.Model):
     )
     still_produced = models.BooleanField(default=False)
     def clean(self):
-        if self.year_from > self.year_to:
+        if self.year_to is not None and self.still_produced:
+            raise ValidationError("Auto dalej produkowane")
+
+        elif self.year_to is not None and self.year_from > self.year_to:
             raise ValidationError("Źle wpisane lata")
 
-        if self.year_to != None and self.still_produced:
-            raise ValidationError("Auto dalej produkowane")
+    def __str__(self):
+        return f"{self.car_model} {self.name}"
 
 class Engine(models.Model):
     name = models.CharField(max_length=100)
     year = models.IntegerField(validators=[MinValueValidator(1800), MaxValueValidator(date.today().year)])
     powerHP = models.IntegerField(validators=[MaxValueValidator(99999)])
     brand = models.ForeignKey('Brand', on_delete=models.CASCADE)
+    def __str__(self):
+        return self.name
 
 class Brand(models.Model):
     name = models.CharField(max_length=100)
     year = models.IntegerField(validators=[MinValueValidator(1800), MaxValueValidator(date.today().year)])
+    def __str__(self):
+        return self.name
