@@ -2,20 +2,8 @@ from django.contrib import admin
 
 # Register your models here.
 from django.contrib import admin
-from django import forms
 
 from .models import *
-
-class CarModelAdminForm(forms.ModelForm):
-    class Meta:
-        model = CarModel
-        fields = "__all__"
-
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
-
-        if not self.instance.is_concept:
-            self.fields["concept_year"].disabled = True
 
 
 @admin.register(CarModel)
@@ -39,6 +27,9 @@ class CarModelAdmin(admin.ModelAdmin):
     ordering = (
         "name",
     )
+
+    class Media:
+        js = ("cars/js/car_model_admin.js",)
 
 @admin.register(Brand)
 class BrandAdmin(admin.ModelAdmin):
