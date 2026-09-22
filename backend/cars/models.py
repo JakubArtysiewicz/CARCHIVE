@@ -3,7 +3,7 @@ from django.core.validators import MinValueValidator, MaxValueValidator
 from django.db import models
 from datetime import date
 
-class car_model(models.Model):
+class CarModel(models.Model):
     name = models.CharField(max_length=100)
     is_concept = models.BooleanField(default=False)
     concept_year = models.IntegerField(
@@ -12,7 +12,7 @@ class car_model(models.Model):
         validators=[MinValueValidator(1800), MaxValueValidator(date.today().year)]
     )
     brand = models.ForeignKey(
-        'brand',
+        'Brand',
         on_delete=models.CASCADE
     )
     @property
@@ -28,8 +28,8 @@ class car_model(models.Model):
         return generation if generation else None
 
 
-class generation(models.Model):
-    car_model = models.ForeignKey(car_model,on_delete=models.CASCADE,related_name='generations')
+class Generation(models.Model):
+    car_model = models.ForeignKey(CarModel,on_delete=models.CASCADE,related_name='generations')
     name = models.CharField(max_length=100)
     year_from = models.IntegerField(validators=[MinValueValidator(1800)])
     year_to = models.IntegerField(
@@ -45,12 +45,12 @@ class generation(models.Model):
         if self.year_to != None and self.still_produced:
             raise ValidationError("Auto dalej produkowane")
 
-class engine(models.Model):
+class Engine(models.Model):
     name = models.CharField(max_length=100)
     year = models.IntegerField(validators=[MinValueValidator(1800), MaxValueValidator(date.today().year)])
     powerHP = models.IntegerField(validators=[MaxValueValidator(99999)])
-    brand = models.ForeignKey('brand', on_delete=models.CASCADE)
+    brand = models.ForeignKey('Brand', on_delete=models.CASCADE)
 
-class brand(models.Model):
+class Brand(models.Model):
     name = models.CharField(max_length=100)
     year = models.IntegerField(validators=[MinValueValidator(1800), MaxValueValidator(date.today().year)])
