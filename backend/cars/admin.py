@@ -1,13 +1,17 @@
+from django import forms
 from django.contrib import admin
-
-# Register your models here.
-from django.contrib import admin
-
 from .models import *
 
 
 @admin.register(CarModel)
 class CarModelAdmin(admin.ModelAdmin):
+
+    formfield_overrides = {
+        models.IntegerField: {
+            "widget": forms.NumberInput(attrs={"min": 1800})
+        }
+    }
+
     list_display = (
         "name",
         "year_from",
