@@ -14,4 +14,5 @@ class CarSerializer(serializers.ModelSerializer):
             "concept_year",
             "year_from",
             "year_to",
+            "engine"
         ]

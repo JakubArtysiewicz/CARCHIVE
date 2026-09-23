@@ -15,6 +15,12 @@ class CarModel(models.Model):
         'Brand',
         on_delete=models.CASCADE
     )
+    engine = models.ForeignKey(
+        'Engine',
+        on_delete=models.CASCADE,
+        null = True,
+        blank = True
+    )
     @property
     def year_from(self):
         if self.is_concept:

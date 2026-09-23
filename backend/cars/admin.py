@@ -18,6 +18,7 @@ class CarModelAdmin(admin.ModelAdmin):
         "year_to",
         "is_concept",
         "concept_year",
+        "engine"
     )
 
     list_filter = (
