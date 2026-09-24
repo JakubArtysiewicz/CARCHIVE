@@ -2,9 +2,14 @@ from django import forms
 from django.contrib import admin
 from .models import *
 
+class GenerationInline(admin.TabularInline):
+    model = Generation
+    extra = 1
 
 @admin.register(CarModel)
 class CarModelAdmin(admin.ModelAdmin):
+
+    inlines = [GenerationInline]
 
     formfield_overrides = {
         models.IntegerField: {
@@ -51,5 +56,4 @@ class BrandAdmin(admin.ModelAdmin):
         "name",
     )
 
-admin.site.register(Generation)
 admin.site.register(Engine)
