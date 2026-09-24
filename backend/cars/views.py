@@ -1,24 +1,14 @@
-from rest_framework.decorators import api_view
-from rest_framework.response import Response
+from rest_framework import viewsets
 
 from .models import CarModel
-from .serialized import CarSerializer
+from .serialized import *
 
 
-@api_view(["GET"])
-def cars(request):
-    cars = CarModel.objects.all()
+class CarViewSet(viewsets.ReadOnlyModelViewSet):
+    queryset = CarModel.objects.all()
 
-    brand = request.query_params.get("brand", None)
-    engine = request.query_params.get("engine", None)
+    def get_serializer_class(self):
+        if self.action == "list":
+            return CarListSerializer
 
-    if brand:
-        cars = cars.filter(brand__name=brand)
-
-    if engine:
-        cars = cars.filter(engine__name=engine)
-
-    serializer = CarSerializer(cars, many=True)
-
-    return Response(serializer.data)
-
+        return CarSerializer
